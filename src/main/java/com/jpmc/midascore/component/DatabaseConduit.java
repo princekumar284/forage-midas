@@ -13,7 +13,12 @@ public class DatabaseConduit {
     }
 
     public void save(UserRecord userRecord) {
-        userRepository.save(userRecord);
+        UserRecord existingUser = userRepository.findByName(userRecord.getName());
+        if (existingUser != null) {
+            existingUser.setBalance(userRecord.getBalance());
+            userRepository.save(existingUser);
+        } else {
+            userRepository.save(userRecord);
+        }
     }
-
 }
