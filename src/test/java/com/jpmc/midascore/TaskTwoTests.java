@@ -1,5 +1,7 @@
 package com.jpmc.midascore;
 
+import com.jpmc.midascore.entity.UserRecord;
+import com.jpmc.midascore.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -7,9 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
-
-import com.jpmc.midascore.entity.UserRecord;
-import com.jpmc.midascore.repository.UserRepository;
 
 @SpringBootTest
 @DirtiesContext
@@ -34,20 +33,10 @@ class TaskTwoTests {
         
         // Process transactions one by one with detailed logging
         for (String transactionLine : transactionLines) {
-            // Skip empty lines
-            if (transactionLine == null || transactionLine.trim().isEmpty()) {
-                continue;
-            }
-            
-            String[] parts = transactionLine.trim().split(",\\s*");
-            if (parts.length != 3) {
-                logger.warn("Skipping malformed line: {}", transactionLine);
-                continue;
-            }
-            
-            long fromUserId = Long.parseLong(parts[0].trim());
-            long toUserId = Long.parseLong(parts[1].trim());
-            float amount = Float.parseFloat(parts[2].trim());
+            String[] parts = transactionLine.split(", ");
+            long fromUserId = Long.parseLong(parts[0]);
+            long toUserId = Long.parseLong(parts[1]);
+            float amount = Float.parseFloat(parts[2]);
             
             logger.info("Processing transaction: From User {} -> To User {}, Amount: ${}", 
                 fromUserId, toUserId, amount);

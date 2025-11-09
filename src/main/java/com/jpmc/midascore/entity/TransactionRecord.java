@@ -1,14 +1,7 @@
 package com.jpmc.midascore.entity;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 
 @Entity
 public class TransactionRecord {
@@ -29,9 +22,6 @@ public class TransactionRecord {
     private float amount;
 
     @Column(nullable = false)
-    private double incentiveAmount;
-
-    @Column(nullable = false)
     private String status;
 
     @Column(name = "created_at")
@@ -44,16 +34,6 @@ public class TransactionRecord {
         this.sender = sender;
         this.recipient = recipient;
         this.amount = amount;
-        this.incentiveAmount = 0.0;
-        this.status = "PENDING";
-        this.createdAt = LocalDateTime.now();
-    }
-
-    public TransactionRecord(UserRecord sender, UserRecord recipient, float amount, double incentiveAmount) {
-        this.sender = sender;
-        this.recipient = recipient;
-        this.amount = amount;
-        this.incentiveAmount = incentiveAmount;
         this.status = "PENDING";
         this.createdAt = LocalDateTime.now();
     }
@@ -74,14 +54,6 @@ public class TransactionRecord {
         return amount;
     }
 
-    public double getIncentiveAmount() {
-        return incentiveAmount;
-    }
-
-    public void setIncentiveAmount(double incentiveAmount) {
-        this.incentiveAmount = incentiveAmount;
-    }
-
     public String getStatus() {
         return status;
     }
@@ -96,7 +68,7 @@ public class TransactionRecord {
 
     @Override
     public String toString() {
-        return String.format("Transaction[id=%d, sender=%s, recipient=%s, amount=%f, incentive=%f, status=%s]",
-                id, sender.getName(), recipient.getName(), amount, incentiveAmount, status);
+        return String.format("Transaction[id=%d, sender=%s, recipient=%s, amount=%f, status=%s]",
+                id, sender.getName(), recipient.getName(), amount, status);
     }
 }
